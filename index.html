@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Living Valley — Cinematic Dynamic Wallpaper</title>
+<meta name="description" content="An ultra-realistic, cinematic, procedurally animated open-world wallpaper with a full day/night cycle, dynamic weather, volumetric-style fog, reflective water, wind-driven vegetation, and film-grade post-processing. Runs entirely client-side via Three.js/WebGL." />
+
+<!-- Wallpaper Engine properties (safe no-op in plain browsers / Lively) -->
+<!--
+  properties: {
+    "timeSpeed":   { "text": "Day Length (minutes)", "type": "slider", "value": 6,  "min": 1,   "max": 30 },
+    "quality":     { "text": "Quality",               "type": "combo",  "value": "auto", "options": ["auto","low","medium","high","ultra"] },
+    "weatherLock": { "text": "Lock Weather",          "type": "combo",  "value": "auto", "options": ["auto","clear","cloudy","rain","storm","snow","fog"] },
+    "parallax":    { "text": "Mouse Parallax",        "type": "bool",   "value": true }
+  }
+-->
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <div id="boot-screen">
+    <div id="boot-inner">
+      <div id="boot-title">LIVING VALLEY</div>
+      <div id="boot-bar-track"><div id="boot-bar-fill"></div></div>
+      <div id="boot-label">Loading procedural world…</div>
+    </div>
+  </div>
+
+  <div id="hud" class="hud-hidden">
+    <div id="hud-clock">06:00</div>
+    <div id="hud-weather">Clear</div>
+    <div id="hud-scene">Valley Overlook</div>
+  </div>
+
+  <!-- Import map so plain <script type="module"> works with zero build tools -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
