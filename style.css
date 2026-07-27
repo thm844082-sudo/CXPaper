@@ -1,0 +1,103 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #05070c;
+  font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  cursor: default;
+}
+
+#scene-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  outline: none;
+}
+
+/* ---------- Boot screen ---------- */
+#boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(ellipse at center, #10151f 0%, #05070a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.2s ease;
+}
+
+#boot-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#boot-inner {
+  text-align: center;
+  width: 320px;
+}
+
+#boot-title {
+  color: #e8e2d0;
+  font-size: 28px;
+  letter-spacing: 8px;
+  font-weight: 300;
+  margin-bottom: 24px;
+  opacity: 0.9;
+}
+
+#boot-bar-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#boot-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ffb85c, #ffe1a8);
+  transition: width 0.25s ease-out;
+}
+
+#boot-label {
+  margin-top: 14px;
+  color: rgba(255,255,255,0.45);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ---------- HUD (subtle, optional, mostly for debugging/atmosphere) ---------- */
+#hud {
+  position: fixed;
+  left: 22px;
+  bottom: 18px;
+  z-index: 10;
+  color: rgba(255,255,255,0.55);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  pointer-events: none;
+  display: flex;
+  gap: 18px;
+  transition: opacity 1s ease;
+}
+
+.hud-hidden {
+  opacity: 0;
+}
+
+#hud-clock {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
